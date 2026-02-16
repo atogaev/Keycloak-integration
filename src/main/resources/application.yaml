@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: keyckloak
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8090/realms/demo-realm
+          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+server:
+  port: 8080
+
+jwt:
+  oauth:
+    converter:
+      resource-id: demo-app
+      principle-attribute: preferred_username
